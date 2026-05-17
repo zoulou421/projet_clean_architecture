@@ -1,0 +1,11 @@
+✅ Projet Clean Architecture complet et fonctionnel.
+
+Ce que vous venez d'apprendre de nouveau par rapport à l'hexagonale
+1. Les 4 cercles stricts au lieu de 2 niveaux. Chaque cercle a un nom précis et une responsabilité précise.
+2. Le Boundary remplace le Port. IEmployeeInputBoundary et IEmployeeOutputBoundary — le mot insiste sur la notion de frontière entre cercles, pas seulement de contrat.
+3. L'Interactor remplace le UseCase. C'est le nom exact d'Uncle Bob pour le use case concret.
+4. Le Presenter est séparé du Controller. En hexagonale, CLIAdapter faisait tout. En Clean Architecture, le Controller reçoit et le Presenter formate — deux responsabilités, deux classes.
+5. Le Driver est une nouveauté. Le CLIDriver pilote le système depuis l'extérieur — il délègue au Controller qui délègue à l'Interactor qui appelle le Presenter.
+6. L'Output Boundary est la grande nouveauté. En hexagonale, le use case retourne un dict. En Clean Architecture, l'interactor appelle output_boundary.present_employee() — inversion de contrôle complète.
+
+

@@ -1,0 +1,57 @@
+projet_clean_architecture/
+│
+├── app.py                              → Point d'entrée — assemblage
+│
+├── .env                                → Variables d'environnement
+├── .env.example                        → Modèle
+├── .gitignore
+│
+├── config/                             → Configuration
+│   ├── __init__.py
+│   └── database_config.py
+│
+├── entities/                           → Cercle 1 — Métier pur
+│   ├── __init__.py
+│   └── employee.py                     → Règles métier fondamentales
+│
+├── use_cases/                          → Cercle 2 — Logique applicative
+│   ├── __init__.py
+│   ├── boundaries/                     → Contrats entre cercles
+│   │   ├── __init__.py
+│   │   ├── input_boundary.py           → Ce que le cercle 3 envoie au cercle 2
+│   │   └── output_boundary.py          → Ce que le cercle 2 envoie au cercle 3
+│   ├── request_models/                 → Données entrantes
+│   │   ├── __init__.py
+│   │   └── employee_request_model.py
+│   ├── response_models/                → Données sortantes
+│   │   ├── __init__.py
+│   │   └── employee_response_model.py
+│   └── interactors/                    → Implémentations des use cases
+│       ├── __init__.py
+│       └── employee_interactor.py
+│
+├── interface_adapters/                 → Cercle 3 — Traducteurs
+│   ├── __init__.py
+│   ├── controllers/                    → Reçoivent les commandes
+│   │   ├── __init__.py
+│   │   └── employee_controller.py
+│   ├── presenters/                     → Formatent les réponses
+│   │   ├── __init__.py
+│   │   └── employee_presenter.py
+│   └── gateways/                       → Abstractions de persistance
+│       ├── __init__.py
+│       └── employee_gateway.py
+│
+├── frameworks_drivers/                 → Cercle 4 — Détails techniques
+│   ├── __init__.py
+│   ├── database/
+│   │   ├── __init__.py
+│   │   ├── connection.py               → Connexion SQLite
+│   │   └── sqlite_employee_repo.py     → Implémentation concrète
+│   └── cli/
+│       ├── __init__.py
+│       └── cli_driver.py               → Interface terminal
+│
+└── exceptions/                         → Exceptions transversales
+    ├── __init__.py
+    └── employee_exception.py

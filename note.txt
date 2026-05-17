@@ -1,0 +1,23 @@
+Ce qui est nouveau par rapport à l'hexagonaleAvant de coder, comprenons les nouveaux termes.
+boundaries/ — Dans la Clean Architecture, Uncle Bob appelle "boundaries" les frontières entre les cercles. Ce sont les interfaces qui définissent comment les cercles communiquent.
+L'input_boundary remplace le port entrant.
+L'output_boundary remplace le port sortant
+— mais avec une nuance : il est appelé par le use case vers le presenter,
+pas vers la base de données.
+interactor/ — C'est le nom exact qu'Uncle Bob donne au use case concret.
+ Un interactor implémente l'input_boundary et orchestre la logique applicative.
+  C'est l'équivalent de votre EmployeeUseCase.
+  request_model/ — Équivalent du RequestDTO.
+  Mais le nom "model" insiste sur le fait que c'est une structure de données simple,
+   sans logique de présentation.
+   response_model/ — Équivalent du ResponseDTO.
+    Produit par l'interactor, consommé par le presenter.
+    controller/ — Reçoit les commandes de l'extérieur et les traduit
+    en request_model pour l'interactor. C'est la moitié entrante de l'adapter inbound.
+    presenter/ — Reçoit le response_model de l'interactor et le formate pour l'affichage.
+     C'est la moitié sortante de l'adapter inbound. Uncle Bob insiste
+     sur cette séparation : controller et presenter ont des responsabilités distinctes.
+     gateway/ — Interface de persistance définie dans le cercle 3.
+      L'implémentation concrète vit dans le cercle 4.
+       C'est l'équivalent du port sortant + adapter outbound de l'hexagonale
+        — mais la frontière est tracée différemment.
